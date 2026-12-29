@@ -1,0 +1,14 @@
+网站封面保存在 art/hero.png，由内置 ImageGen 工具生成，完整提示词如下。
+
+Use case: editorial illustration, ultra wide 3:1 panoramic masthead for a computer vision course. Produce a beautiful full bleed print collage. It is one banner image only, with NO typography and NO letters. Airy pale ice-blue and white open sky from left to right, a few soft clouds, layered rocky snowy mountain ranges in a restrained varied palette of cyan, cornflower blue, royal blue and navy photographic halftone print textures coming up from the bottom RIGHT. Place one large extremely detailed beautifully photographed vintage silver and black 1970s analog SLR camera floating weightlessly over the mountain range on the right, angled three-quarter view from slightly above facing towards lower left, the black glass of the round lens with subtle blue reflections. It must be entirely visible, center it at x=74% y=50%, with width about 27% of total canvas. Slight diagonal tilt of 10 degrees. The camera has no brand letters or text. Behind the camera a large partial flat periwinkle blue sun disc, and very subtle faint technical graph paper grid, a few tiny dark blue crosshair plus marks and a few white dots connected by thin lines on ridges suggesting vision keypoints. The LEFT 45% of entire image is intentionally near-empty light, very pale powder-blue sky going almost white with just faint blue mountains fading away along bottom edge. Swiss / Japanese graphic design poster style, refined analog grain semi-photographic mixed media, abundant airy whitespace. Bold large-scale simple composition. No hands, no people, no text, no logos, no webpage elements, no frames, no border. Aspect ratio 3:1, as wide as possible.
+
+课程正文中的课件原页由 PowerPoint 从你提供的 12 份文件导出。课程卡片与滤波实验所用的照片来自课件内嵌媒体。按卡片序号列出原图所在讲次与页码。
+
+01　第 2 讲 32 页　　　02　第 9 讲 49 页　　　03　第 6 讲 48 页
+04　第 4 讲 18 页　　　05　第 5 讲 30 页　　　06　第 6 讲 69 页
+07　第 7 讲 16 页　　　08　第 8 讲 20 页　　　09　第 9 讲 95 页
+10　第 10 讲 56 页　　 11　第 11 讲 1 页　　　12　第 7 讲 10 页
+第 1 讲滤波实验原图来自第 7 讲 75 页。实验图由网页在本机实时绘制。
+
+术语音频使用本机的 Microsoft Zira 英文合成语音，包括缩写或名称以及英文全称。人名、缩写会有不同读法，文字读音和语音均供复习参考。
+数学排版用 KaTeX，界面图标用 Lucide，授权说明在 vendor 目录。
