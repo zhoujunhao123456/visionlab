@@ -109,6 +109,7 @@ function viewSlide(n,p){
  shown=[n,p];let max=ppt[n-1].length
  modal(`<div class="viewerhead between"><b>第 ${pad(n)} 讲　${c(n).title}</b><div class="actions">${bookmark('p-'+n+'-'+p,'border')}${btn('zoom',icon('zoom-in'),'close','aria-label="缩放课件"')}${closer()}</div></div><div class="slidebox"><img src="${src(n,p)}" alt="第 ${p} 页" data-act="zoom"></div>
  <div class="viewerfoot">${btn('slide:'+n+':'+(p-1),back+'上一页','plain',p===1?'disabled':'')}<label><input type="number" id="pageNum" aria-label="页码，回车跳转" min="1" max="${max}" value="${p}"> / ${max}</label>${btn('slide:'+n+':'+(p+1),'下一页'+chevron,'plain',p===max?'disabled':'')}</div>`,'viewer')
+ slideAnswers(n,p)
  $('#pageNum').onchange=e=>{let t=Number(e.target.value);if(Number.isInteger(t)&&t>=1&&t<=max)viewSlide(n,t);else e.target.value=p}
 }
 function search(){
@@ -152,10 +153,11 @@ function render(){
  else if(route==='sprint')learnMap()
  else if(route==='atlas')learnMap()
  else if(route==='learn'&&x){const [,m,j]=unitLink(x.n,+bits[1]||0).split('/');readBook(+m,+j||0)}
- else if(route==='read')readBook(+bits[0],+bits[1]||0)
+ else if(route==='solutions')solutionIndex(bits[0])
+ else if(route==='read')readBook(+bits[0],+bits[1]||0,bits[2])
  else readBook(...(state.reading||[0,0]))
  paint()
- document.title=($('.book')?book[+$('.book').dataset.n].title:route==='lesson'&&x?x.title:navs[route]||({saves:'我的收藏',sprint:'课程回顾'})[route]||'机器视觉学习指南')+' · VisionLab'
+ document.title=($('.book')?book[+$('.book').dataset.n].title:route==='solutions'?'课件题解':route==='lesson'&&x?x.title:navs[route]||({saves:'我的收藏',sprint:'课程回顾'})[route]||'机器视觉学习指南')+' · VisionLab'
  $$('select[data-route]').forEach(el=>el.onchange=()=>location.hash=el.dataset.route+'/'+el.value)
  if(!$('.book'))window.scrollTo(0,0)
 }

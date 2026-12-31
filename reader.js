@@ -4,7 +4,7 @@ const bookName=n=>n===0?'第一讲（上）':n===1?'第一讲（下）':'第 '+n
 const unitLink=(n,j=0)=>+n===1&&+j===0?'read/0':'read/'+n+'/'+(book[n]?.refs?.[+j-(+n===1)]??(+n===1?[0,0,2,5][+j]:+j)??0)
 function learnMap(){
  const [n,j]=state.reading||[0,0]
- page.innerHTML='<section class="hero"><div class="over"><span></span> MACHINE VISION</div><h1>机器视觉原理课</h1><p>从光照到图像，从像素到识别。</p><div class="actions">'+a('read/'+n+'/'+j,(state.reading?'继续阅读':'从第一讲开始')+arrow,'primary')+a('read/1','第一讲（下） · 线性滤波 '+chevron,'secondary')+'</div></section><div class="catalog"><h2>课程目录</h2>'+filterBar(state.tab)+'</div><div class="cards" id="cards"></div>'
+ page.innerHTML='<section class="hero"><div class="over"><span></span> MACHINE VISION</div><h1>机器视觉原理课</h1><p>从光照到图像，从像素到识别。</p><div class="actions">'+a('read/'+n+'/'+j,(state.reading?'继续阅读':'从第一讲开始')+arrow,'primary')+a('read/1','第一讲（下） · 线性滤波 '+chevron,'secondary')+'</div></section><div class="catalog"><h2>课程目录</h2>'+a('solutions','全部课件题解','wpTop')+''+filterBar(state.tab)+'</div><div class="cards" id="cards"></div>'
  cards()
 }
 function contrast(){
@@ -22,7 +22,7 @@ function contrast(){
 }
 function addDefinitions(el){
  const nodes=[],walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
- while(walker.nextNode())if(!walker.currentNode.parentNode.closest('button,script,svg,.katex,.bmath,.enline,pre,code,table,h2,h3,h4,.figure,.eq,.term,a'))nodes.push(walker.currentNode)
+ while(walker.nextNode())if(!walker.currentNode.parentNode.closest('.workPpt,button,script,svg,.katex,.bmath,.enline,pre,code,table,h2,h3,h4,.figure,.eq,.term,a'))nodes.push(walker.currentNode)
  const once=new Set([...el.querySelectorAll('table tbody td:first-child')].map(x=>wordsByName.get(x.textContent.toLowerCase())).filter(x=>x!==undefined))
  nodes.forEach(t=>{const s=t.data;re.lastIndex=0;if(!re.test(s))return
   let h=document.createElement('span')
@@ -38,12 +38,13 @@ function addDefinitions(el){
   t.replaceWith(h)
  })
 }
-function readBook(n,j){
+function readBook(n,j,answer){
  if(!book[n])n=0
  if(!book[n].sections[j])j=0
  const x=book[n],ch=c(n||1),opts=book.map((y,k)=>'<option value="'+k+'" '+(n===k?'selected':'')+'>'+bookName(k)+' '+y.title+'</option>').join('')
  const nav=x.sections.map(([t],i)=>a('read/'+n+'/'+i,'<small>'+pad(i+1)+'</small>'+t,'tocRow')).join('')
  page.innerHTML='<div class="layout readerPage"><aside class="toc">'+a('atlas',back+'课程目录','link muted')+'<select id="chapterSel" aria-label="换讲">'+opts+'</select><div class="tocItems">'+nav+'</div><select aria-label="本讲目录" id="partSel">'+x.sections.map(([t],i)=>'<option value="'+i+'">'+pad(i+1)+' '+t+'</option>').join('')+'</select><div class="tocLinks">'+btn('basics',icon('sigma')+'数学符号与例子','link muted')+a('guide/words/'+ch.n,icon('volume-2')+'术语读音与释义','link muted')+btn('slide:'+ch.n+':'+(n===0?26:n===1?43:1),icon('presentation')+'本讲课件','link muted')+'</div></aside><article class="book" data-n="'+n+'"><div class="bookhead"><div class="between"><span class="tag">'+bookName(n)+(n<=1?'　·　课件第 '+(n===0?'26–42、92':'43–91')+' 页':'　·　'+level(n))+'</span>'+bookmark('l-'+ch.n,'border')+'</div><h1>'+x.title+'</h1><div class="sub">'+x.sub+'</div><p>'+rich(x.intro)+'</p></div>'+x.sections.map(([,body],i)=>'<section id="chapter-'+i+'" class="chapterPart">'+body+'</section>').join('')+'<div class="previousNext">'+(n===0?a('atlas',back+'课程目录','link muted'):a('read/'+(n-1),back+'上一篇','link muted'))+(n<12?a('read/'+(n+1),'接着读 · '+book[n+1].title+arrow,'link'):a('atlas','回到课程目录 '+arrow,'link'))+'</div></article></div>'
+ installWorked(n)
  $('#chapterSel').onchange=e=>location.hash='read/'+e.target.value
  $('#partSel').onchange=e=>location.hash='read/'+n+'/'+e.target.value
  $$('.chapterPart').forEach((el,i)=>{
@@ -69,6 +70,7 @@ function readBook(n,j){
  if(j!==0)window.scrollTo(0,window.scrollY+$('#chapter-'+j).getBoundingClientRect().top-$('header').offsetHeight-15)
  else window.scrollTo(0,0)
  syncBook()
+ focusAnswer(n,j,answer)
 }
 function syncBook(){
  const article=$('.book')
@@ -83,6 +85,7 @@ function syncBook(){
 }
 window.addEventListener('scroll',syncBook,{passive:true})
 function bookSearch(hit,snippet,row,res){
+ workedSearch(hit,snippet,row,res)
  book.forEach((x,n)=>x.sections.forEach(([t,v],j)=>{
   const s=t+' '+v.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
   if(hit(s))res.push(a('read/'+n+'/'+j,row(bookName(n),t,snippet(s)),'result'))
